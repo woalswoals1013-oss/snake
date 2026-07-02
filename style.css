@@ -16,9 +16,12 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    
+    /* 모바일 브라우저 주소창(dynamic bar) 이슈 해결을 위해 dvh 적용 */
     height: 100vh;
+    height: 100dvh;
     width: 100vw;
-    overflow: hidden; /* 페이지 전체 드래그 스크롤 방지 */
+    overflow: hidden; /* 모바일 드래그 밀림 차단 */
     padding: 10px;
 }
 
@@ -40,7 +43,7 @@ body {
 .scoreboard {
     display: flex;
     justify-content: space-between;
-    width: 578px; /* 캔버스 가로 크기와 일치시킴 */
+    width: 578px;
     padding: 12px 20px;
     background-color: #0c0f12;
     border: 3px solid #2d3846;
@@ -62,20 +65,21 @@ body {
 
 .score-box .value {
     font-size: 18px;
-    color: #39ff14; /* 클래식 레트로 그린 */
+    color: #39ff14;
     text-shadow: 0 0 2px rgba(57, 255, 20, 0.5);
 }
 
 /* 4. 캔버스 래퍼 및 오버레이 관리 */
-/* 화면 너비(vw)와 높이(vh)를 모두 모니터링하여 어떤 화면 기기에서도 잘림/스크롤을 차단합니다. */
 .canvas-wrapper {
     position: relative;
     width: min(586px, 92vw, calc(100vh - 330px));
+    width: min(586px, 92vw, calc(100dvh - 330px));
     height: min(586px, 92vw, calc(100vh - 330px));
+    height: min(586px, 92vw, calc(100dvh - 330px));
     border: 4px solid #2d3846;
     border-radius: 4px;
     overflow: hidden;
-    background-color: #1e251c; /* 기본 백그라운드 칼라 */
+    background-color: #1e251c;
     max-width: 100%;
 }
 
@@ -92,7 +96,7 @@ canvas {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(12, 15, 18, 0.9); /* 어두운 투명 커튼 */
+    background-color: rgba(12, 15, 18, 0.9);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -120,12 +124,12 @@ canvas {
 }
 
 .overlay .title.loss {
-    color: #ff3838; /* 실패는 빨간색 */
+    color: #ff3838;
     text-shadow: 3px 3px 0px #5c0f0f;
 }
 
 .overlay .title.win {
-    color: #ffcc00; /* 승리는 골드 노란색 */
+    color: #ffcc00;
     text-shadow: 3px 3px 0px #705500;
 }
 
@@ -201,8 +205,8 @@ canvas {
     user-select: none;
     outline: none;
     box-shadow: 0 4px 0px #11151b;
-    -webkit-tap-highlight-color: transparent; /* 터치 시 푸른 하이라이트 투명화 */
-    touch-action: manipulation; /* 더블탭 줌 지연 제거 */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
 .dpad-btn:active {
@@ -216,53 +220,73 @@ canvas {
 .dpad-center {
     width: 56px;
     height: 56px;
-    background-color: #151a21; /* D-pad 중앙의 빈 공간 */
+    background-color: #151a21;
 }
 
-/* 10. 반응형 미디어 쿼리 (모바일 세로 최적화) */
+/* 10. 반응형 미디어 쿼리 (모바일 세로형 초압축 최적화) */
 @media (max-width: 768px) {
+    body {
+        padding: 4px;
+    }
+
     .game-container {
-        padding: 8px;
-        gap: 8px;
+        padding: 6px;
+        gap: 6px;
         border-width: 4px;
         width: 100%;
     }
 
+    /* 모바일 환경에서는 사용 가능 세로폭 기준 계산 비율을 250px 차감으로 상향 조정하여 캔버스 스케일을 알맞게 축소 */
     .scoreboard {
-        width: min(586px, 92vw, calc(100vh - 330px));
-        padding: 8px 12px;
+        width: min(586px, 92vw, calc(100vh - 250px));
+        width: min(586px, 92vw, calc(100dvh - 250px));
+        padding: 6px 10px;
     }
 
     .scoreboard .value {
-        font-size: 14px;
+        font-size: 12px;
     }
 
     .canvas-wrapper {
-        width: min(586px, 92vw, calc(100vh - 330px));
-        height: min(586px, 92vw, calc(100vh - 330px));
+        width: min(586px, 92vw, calc(100vh - 250px));
+        width: min(586px, 92vw, calc(100dvh - 250px));
+        height: min(586px, 92vw, calc(100vh - 250px));
+        height: min(586px, 92vw, calc(100dvh - 250px));
     }
 
     .overlay .title {
-        font-size: 18px;
+        font-size: 16px;
     }
 
     .overlay .instructions {
         font-size: 8px;
+        margin: 4px 0;
     }
 
     .pixel-btn {
-        padding: 8px 16px;
-        font-size: 10px;
+        padding: 8px 12px;
+        font-size: 8px;
+    }
+
+    .mobile-controls {
+        gap: 4px;
+        margin-top: 2px;
+    }
+
+    .dpad-row {
+        gap: 12px;
     }
 
     .dpad-btn {
-        width: 48px;
-        height: 48px;
-        font-size: 14px;
+        width: 44px;
+        height: 44px;
+        font-size: 12px;
+        border-width: 2px;
+        box-shadow: 0 2px 0px #11151b;
     }
 
     .dpad-center {
-        width: 48px;
-        height: 48px;
+        width: 44px;
+        height: 44px;
     }
 }
