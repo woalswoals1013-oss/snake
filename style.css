@@ -1,0 +1,163 @@
+/* =================================================================
+   🎨 RETRO SNAKE ARCADE - 클래식 스타일 시트 (style.css)
+   ================================================================= */
+
+/* 1. 기본 초기화 및 레이아웃 설정 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0c0f12; /* 매우 어두운 흑색조 아케이드 배경 */
+    color: #ffffff;
+    font-family: 'Press Start 2P', monospace; /* 고전 픽셀 폰트 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* 2. 게임 메인 컨테이너 */
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background-color: #151a21; /* 아케이드 콘솔 박스 배경 */
+    border: 6px solid #2d3846; /* 단단한 레트로 물리 베젤 */
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* 3. 상단 스코어 보드 */
+.scoreboard {
+    display: flex;
+    justify-content: space-between;
+    width: 578px; /* 캔버스 가로 크기와 일치시킴 */
+    padding: 12px 20px;
+    background-color: #0c0f12;
+    border: 3px solid #2d3846;
+    border-radius: 6px;
+}
+
+.score-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.score-box .label {
+    font-size: 10px;
+    color: #8892b0;
+    letter-spacing: 1px;
+}
+
+.score-box .value {
+    font-size: 18px;
+    color: #39ff14; /* 클래식 레트로 그린 */
+    text-shadow: 0 0 2px rgba(57, 255, 20, 0.5);
+}
+
+/* 4. 캔버스 래퍼 및 오버레이 관리 */
+.canvas-wrapper {
+    position: relative;
+    width: 586px; /* 578 + 8px border */
+    height: 586px; /* 578 + 8px border */
+    border: 4px solid #2d3846;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #1e251c; /* 기본 백그라운드 칼라 */
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* 5. 오버레이 화면 (시작, 게임오버, 승리) */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(12, 15, 18, 0.9); /* 어두운 투명 커튼 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    z-index: 10;
+    text-align: center;
+    padding: 20px;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 6. 타이틀 텍스트 디자인 */
+.overlay .title {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 1.5;
+    color: #ffffff;
+    text-shadow: 3px 3px 0px #2d3846;
+}
+
+.overlay .title.loss {
+    color: #ff3838; /* 실패는 빨간색 */
+    text-shadow: 3px 3px 0px #5c0f0f;
+}
+
+.overlay .title.win {
+    color: #ffcc00; /* 승리는 골드 노란색 */
+    text-shadow: 3px 3px 0px #705500;
+}
+
+/* 7. 오버레이 세부 설명 정보 */
+.overlay .instructions {
+    font-size: 10px;
+    color: #a8b2d1;
+    line-height: 2;
+}
+
+.overlay .score-info {
+    font-size: 14px;
+    color: #39ff14;
+}
+
+/* 8. 고전 픽셀 스타일 버튼 */
+.pixel-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    color: #ffffff;
+    background-color: #2d3846;
+    border: 3px solid #ffffff;
+    border-radius: 4px;
+    padding: 14px 24px;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 3px 3px 0px #151a21;
+    transition: all 0.1s ease;
+}
+
+.pixel-btn:hover {
+    background-color: #39ff14;
+    color: #0c0f12;
+    border-color: #0c0f12;
+    box-shadow: 3px 3px 0px #ffffff;
+}
+
+.pixel-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #ffffff;
+}

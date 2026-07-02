@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Snake Arcade</title>
+    <!-- 구글 Press Start 2P 픽셀 폰트 로드 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 상단 스코어 보드 -->
+        <div class="scoreboard">
+            <div class="score-box">
+                <div class="label">SCORE</div>
+                <div id="scoreVal" class="value">000</div>
+            </div>
+            <div class="score-box">
+                <div class="label">BEST</div>
+                <div id="highScoreVal" class="value">000</div>
+            </div>
+        </div>
+
+        <!-- 캔버스 및 오버레이 영역 -->
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas"></canvas>
+
+            <!-- 시작 화면 오버레이 -->
+            <div id="startOverlay" class="overlay">
+                <div class="title">SNAKE ARCADE</div>
+                <div class="instructions">
+                    <p>USE ARROWS OR WASD</p>
+                    <p>TO CONTROL</p>
+                </div>
+                <button id="startBtn" class="pixel-btn">START GAME</button>
+            </div>
+
+            <!-- 게임 오버 화면 오버레이 -->
+            <div id="gameOverOverlay" class="overlay hidden">
+                <div class="title loss">GAME OVER</div>
+                <div class="score-info">
+                    SCORE: <span id="finalScoreLoss">0</span>
+                </div>
+                <button id="restartLossBtn" class="pixel-btn">PLAY AGAIN</button>
+            </div>
+
+            <!-- 승리 화면 오버레이 (맵 289칸 완벽 클리어) -->
+            <div id="victoryOverlay" class="overlay hidden">
+                <div class="title win">VICTORY!!</div>
+                <div class="instructions">
+                    <p>YOU FILLED</p>
+                    <p>THE ENTIRE MAP!</p>
+                </div>
+                <div class="score-info">
+                    SCORE: <span id="finalScoreWin">289</span>
+                </div>
+                <button id="restartWinBtn" class="pixel-btn">PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
