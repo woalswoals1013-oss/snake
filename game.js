@@ -462,8 +462,6 @@ function initCanvas() {
     const dpr = window.devicePixelRatio || 1;
     canvas.width = GAME_WIDTH * dpr;
     canvas.height = GAME_HEIGHT * dpr;
-    canvas.style.width = GAME_WIDTH + 'px';
-    canvas.style.height = GAME_HEIGHT + 'px';
     ctx.scale(dpr, dpr);
 }
 
