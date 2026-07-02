@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Retro Snake Arcade</title>
     <!-- 구글 Press Start 2P 픽셀 폰트 로드 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,8 +32,8 @@
             <div id="startOverlay" class="overlay">
                 <div class="title">SNAKE ARCADE</div>
                 <div class="instructions">
-                    <p>USE ARROWS OR WASD</p>
-                    <p>TO CONTROL</p>
+                    <p>USE ARROWS, WASD</p>
+                    <p>OR SWIPE / D-PAD</p>
                 </div>
                 <button id="startBtn" class="pixel-btn">START GAME</button>
             </div>
@@ -59,6 +59,17 @@
                 </div>
                 <button id="restartWinBtn" class="pixel-btn">PLAY AGAIN</button>
             </div>
+        </div>
+
+        <!-- 모바일 가상 D-Pad 컨트롤러 -->
+        <div class="mobile-controls">
+            <button id="btnUp" class="dpad-btn up">▲</button>
+            <div class="dpad-row">
+                <button id="btnLeft" class="dpad-btn left">◀</button>
+                <div class="dpad-center"></div>
+                <button id="btnRight" class="dpad-btn right">▶</button>
+            </div>
+            <button id="btnDown" class="dpad-btn down">▼</button>
         </div>
     </div>
     <script src="game.js"></script>

@@ -17,7 +17,8 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    overflow: hidden;
+    overflow-x: hidden;
+    padding: 10px;
 }
 
 /* 2. 게임 메인 컨테이너 */
@@ -31,6 +32,7 @@ body {
     border: 6px solid #2d3846; /* 단단한 레트로 물리 베젤 */
     border-radius: 12px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    max-width: 100%;
 }
 
 /* 3. 상단 스코어 보드 */
@@ -42,6 +44,7 @@ body {
     background-color: #0c0f12;
     border: 3px solid #2d3846;
     border-radius: 6px;
+    max-width: 100%;
 }
 
 .score-box {
@@ -71,6 +74,7 @@ body {
     border-radius: 4px;
     overflow: hidden;
     background-color: #1e251c; /* 기본 백그라운드 칼라 */
+    max-width: 100%;
 }
 
 canvas {
@@ -148,6 +152,7 @@ canvas {
     outline: none;
     box-shadow: 3px 3px 0px #151a21;
     transition: all 0.1s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .pixel-btn:hover {
@@ -160,4 +165,102 @@ canvas {
 .pixel-btn:active {
     transform: translate(2px, 2px);
     box-shadow: 1px 1px 0px #ffffff;
+}
+
+/* 9. 모바일 가상 D-Pad 컨트롤러 디자인 */
+.mobile-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.dpad-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.dpad-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 18px;
+    color: #ffffff;
+    background-color: #232d38;
+    border: 3px solid #2d3846;
+    border-radius: 8px;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    box-shadow: 0 4px 0px #11151b;
+    -webkit-tap-highlight-color: transparent; /* 터치 시 푸른 하이라이트 투명화 */
+    touch-action: manipulation; /* 더블탭 줌 지연 제거 */
+}
+
+.dpad-btn:active {
+    background-color: #39ff14;
+    color: #0c0f12;
+    border-color: #ffffff;
+    transform: translateY(2px);
+    box-shadow: 0 2px 0px #11151b;
+}
+
+.dpad-center {
+    width: 56px;
+    height: 56px;
+    background-color: #151a21; /* D-pad 중앙의 빈 공간 */
+}
+
+/* 10. 반응형 미디어 쿼리 (모바일 대응) */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 10px;
+        gap: 12px;
+        border-width: 4px;
+        width: 100%;
+    }
+
+    .scoreboard {
+        width: min(586px, 92vw);
+        padding: 10px 14px;
+    }
+
+    .scoreboard .value {
+        font-size: 14px;
+    }
+
+    .canvas-wrapper {
+        width: min(586px, 92vw);
+        height: min(586px, 92vw);
+    }
+
+    .overlay .title {
+        font-size: 20px;
+    }
+
+    .overlay .instructions {
+        font-size: 8px;
+    }
+
+    .pixel-btn {
+        padding: 10px 18px;
+        font-size: 10px;
+    }
+
+    .dpad-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 14px;
+    }
+
+    .dpad-center {
+        width: 50px;
+        height: 50px;
+    }
 }
